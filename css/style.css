@@ -1108,37 +1108,53 @@ a.link-disabled .link-card {
     transform: translateY(-2%);
 }
 
+/* 纯排版：粗黑体 + 大字距 + 紧凑行高，不用渐变和光效 */
 .img-title.cn .img-title-big {
     font-family: 'MiSans', 'HarmonyOS_Regular', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
-    font-size: 3.4rem;
+    font-size: 3.6rem;
     font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: .14em;
-    margin-right: -.14em;
-    background-image: linear-gradient(112deg, #ede9fe 0%, #c084fc 32%, #a855f7 58%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 16px rgb(168 85 247 / 40%));
+    line-height: 1;
+    letter-spacing: .18em;
+    margin-right: -.18em;
+    text-indent: .02em;
 }
 
-/* 白天：换成深紫，保证白底对比度 */
-body.day-mode .img-title.cn .img-title-big {
-    background-image: linear-gradient(112deg, #4c1d95 0%, #7e22ce 42%, #6d28d9 66%, #0e7490 100%);
-    filter: none;
+/* 英文副标：小字号 + 大字距，与中文形成层级对比 */
+.img-title.cn .img-sub {
+    display: block;
+    margin-top: .55rem;
+    margin-bottom: .3rem;
+    font-family: 'MiSans', 'HarmonyOS_Regular', sans-serif;
+    font-size: .68rem;
+    font-weight: 500;
+    line-height: 1.9;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    opacity: .55;
 }
 
 @media (max-width: 720px) {
     .img-title.cn .img-title-big {
         font-size: 2.1rem;
-        letter-spacing: .12em;
-        margin-right: -.12em;
+        letter-spacing: .14em;
+        margin-right: -.14em;
+    }
+
+    .img-title.cn .img-sub {
+        font-size: .5rem;
+        letter-spacing: .22em;
+        margin-top: .4rem;
     }
 }
 
 @media (max-width: 420px) {
     .img-title.cn .img-title-big {
         font-size: 1.75rem;
+    }
+
+    .img-title.cn .img-sub {
+        font-size: .44rem;
+        letter-spacing: .16em;
     }
 }
 

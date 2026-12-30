@@ -23,6 +23,7 @@ $(function () {
             $('#logo-text-1').html(data.logo_text_1);
             $('#logo-title-other').html(data.logo_text_1);
             $('#logo-text-small').html(data.logo_text_1);
+            $('#logo-sub').html(data.logo_sub || '');
             /* 副标题为空时（中文标题）隐藏 .top 之类的后缀 */
             if (data.logo_text_2) {
                 $('#logo-text-2').html("." + data.logo_text_2).show();
