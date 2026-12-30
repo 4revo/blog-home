@@ -32,28 +32,18 @@ $(function () {
             $('#bilibili').attr('href', "https://space.bilibili.com/" + data.bilibili);
             $('#telegram').attr('href', "https://t.me/" + data.telegram);
             /* 快捷链接 */
-            $('#link-url-1').attr('href', data.link_1[0]);
-            $('#link-icon-1').attr('class', data.link_1[1]);
-            $('#link-name-1').html(data.link_1[2]);
-            $('#link-url-2').attr('href', data.link_2[0]);
-            $('#link-icon-2').attr('class', data.link_2[1]);
-            $('#link-name-2').html(data.link_2[2]);
-            $('#link-url-3').attr('href', data.link_3[0]);
-            $('#link-icon-3').attr('class', data.link_3[1]);
-            $('#link-name-3').html(data.link_3[2]);
-            /* 地址为空时视为不可点击 */
-            if (!data.link_3[0]) {
-                $('#link-url-3').removeAttr('href').addClass('link-disabled');
-            }
-            $('#link-url-4').attr('href', data.link_4[0]);
-            $('#link-icon-4').attr('class', data.link_4[1]);
-            $('#link-name-4').html(data.link_4[2]);
-            $('#link-url-5').attr('href', data.link_5[0]);
-            $('#link-icon-5').attr('class', data.link_5[1]);
-            $('#link-name-5').html(data.link_5[2]);
-            $('#link-url-6').attr('href', data.link_6[0]);
-            $('#link-icon-6').attr('class', data.link_6[1]);
-            $('#link-name-6').html(data.link_6[2]);
+            /* 快捷链接：地址为空时视为不可点击 */
+            [1, 2, 3, 4, 5, 6].forEach(function (i) {
+                let item = data['link_' + i];
+                let $link = $('#link-url-' + i);
+                $('#link-icon-' + i).attr('class', item[1]);
+                $('#link-name-' + i).html(item[2]);
+                if (item[0]) {
+                    $link.attr('href', item[0]).removeClass('link-disabled');
+                } else {
+                    $link.removeAttr('href').addClass('link-disabled');
+                }
+            });
             //页脚版权
             $('#power-text').html(data.Copyright_text);
             $('#beian').html("&amp;&nbsp;" + data.beian);
