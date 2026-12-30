@@ -430,14 +430,19 @@
     }
 }
 
-/* 触屏设备：菜单按钮默认隐藏，上滑展开后才显示关闭按钮 */
+/* 触屏设备：不显示悬浮的关闭按钮（它会盖住热力图），上滑展开、下滑收起 */
 @media (hover: none), (pointer: coarse) {
-    .menu {
-        display: none;
-    }
-
+    .menu,
     .menu.menu-show {
-        display: flex;
+        display: none !important;
+    }
+}
+
+/* 展开菜单时隐藏顶部固定站名：它会叠在一言卡片上被半透明底色透出来，
+   造成「站名与名言重叠」，且手机端主页面本身已有站名 */
+@media (max-width: 719px) {
+    .menus .logo {
+        display: none !important;
     }
 }
 
