@@ -1326,3 +1326,24 @@ body.day-mode .heatmap {
 body.day-mode .hm-tip {
     background: rgb(28 28 32 / 92%);
 }
+
+/*一言（本地名言库）：长句自动缩小字号，保证整句显示不溢出卡片*/
+.hitokoto-from {
+    font-size: .95rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hitokoto-text.q-long #hitokoto_text {
+    font-size: .95rem;
+    line-height: 1.45;
+    -webkit-line-clamp: 3;
+}
+
+.hitokoto-text.q-longer #hitokoto_text {
+    font-size: .82rem;
+    line-height: 1.35;
+    -webkit-line-clamp: 4;
+}

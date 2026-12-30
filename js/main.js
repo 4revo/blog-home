@@ -94,14 +94,36 @@ setTimeout(function () {
 // new_element.setAttribute("src","./js/lantern.js");
 // document.body.appendChild(new_element);
 
-//获取一言
-fetch('https://v1.hitokoto.cn?max_length=24')
-    .then(response => response.json())
-    .then(data => {
-        $('#hitokoto_text').html(data.hitokoto)
-        $('#from_text').html(data.from)
-    })
-    .catch(console.error)
+//获取一言（使用站内本地名言库 js/quotes.js，不再请求第三方接口）
+const QUOTES = window.QUOTES || [];
+let lastQuote = -1;
+
+function pickQuote() {
+    if (!QUOTES.length) return null;
+    let index = Math.floor(Math.random() * QUOTES.length);
+    if (QUOTES.length > 1 && index === lastQuote) {
+        index = (index + 1) % QUOTES.length;
+    }
+    lastQuote = index;
+    return QUOTES[index];
+}
+
+function showQuote() {
+    const quote = pickQuote();
+    if (!quote) return;
+    // 长句自动换小字号，避免在固定高度的卡片里被截断
+    const wrap = $('.hitokoto-text');
+    wrap.removeClass('q-long q-longer');
+    if (quote.t.length > 44) {
+        wrap.addClass('q-longer');
+    } else if (quote.t.length > 24) {
+        wrap.addClass('q-long');
+    }
+    $('#hitokoto_text').html(quote.t)
+    $('#from_text').html(quote.f)
+}
+
+showQuote();
 
 let times = 0;
 $('#hitokoto').click(function () {
@@ -113,13 +135,7 @@ $('#hitokoto').click(function () {
                 clearInterval(index);
             }
         }, 1000);
-        fetch('https://v1.hitokoto.cn?max_length=24')
-            .then(response => response.json())
-            .then(data => {
-                $('#hitokoto_text').html(data.hitokoto)
-                $('#from_text').html(data.from)
-            })
-            .catch(console.error)
+        showQuote();
     } else {
         iziToast.show({
             timeout: 1000,
