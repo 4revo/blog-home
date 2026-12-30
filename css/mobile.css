@@ -457,3 +457,10 @@
         animation: menu-slide-up 0.35s ease both;
     }
 }
+
+/* 展开网站列表时隐藏背景图，避免背景字与顶部标题重叠 */
+@media (max-width: 719px) {
+    body.menu-open #bg {
+        opacity: 0;
+    }
+}

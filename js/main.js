@@ -380,10 +380,12 @@ $('#switchmenu').on('click', function () {
         $('#row').attr('class', 'row menus');
         $("#menu").html("<i class='fa-solid fa-xmark'></i>");
         $('.menu').addClass('menu-show');
+        $('body').addClass('menu-open');
     } else {
         $('#row').attr('class', 'row');
         $("#menu").html("<i class='fa-solid fa-bars'></i>");
         $('.menu').removeClass('menu-show');
+        $('body').removeClass('menu-open');
     }
 });
 

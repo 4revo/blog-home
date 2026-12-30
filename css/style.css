@@ -1067,6 +1067,7 @@ body.day-mode .main-right * {
 
 body.day-mode .main-left a:hover,
 body.day-mode .main-right a:hover,
+body.day-mode .logo-text,
 body.day-mode .link-card:hover span.link-name {
     color: #000 !important;
 }
