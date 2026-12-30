@@ -379,11 +379,40 @@ $('#switchmenu').on('click', function () {
     if (switchmenu) {
         $('#row').attr('class', 'row menus');
         $("#menu").html("<i class='fa-solid fa-xmark'></i>");
+        $('.menu').addClass('menu-show');
     } else {
         $('#row').attr('class', 'row');
         $("#menu").html("<i class='fa-solid fa-bars'></i>");
+        $('.menu').removeClass('menu-show');
     }
 });
+
+//触屏上滑展开菜单、下滑收起
+let touchStartX = 0;
+let touchStartY = null;
+document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) {
+        touchStartY = null;
+        return;
+    }
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', function (e) {
+    if (touchStartY === null) return;
+    if (window.innerWidth > 719) return;
+    const touchEnd = e.changedTouches[0];
+    const offsetX = touchEnd.clientX - touchStartX;
+    const offsetY = touchEnd.clientY - touchStartY;
+    //纵向滑动超过 60px 且横向位移更小才判定为手势
+    if (Math.abs(offsetY) < 60 || Math.abs(offsetX) > Math.abs(offsetY)) return;
+    if (offsetY < 0 && !switchmenu) {
+        $('#switchmenu').click();
+    } else if (offsetY > 0 && switchmenu) {
+        $('#switchmenu').click();
+    }
+}, { passive: true });
 
 //更多弹窗页面
 $('#openmore').on('click', function () {

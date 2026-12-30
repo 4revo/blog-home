@@ -427,3 +427,33 @@
         font-size: 1.05rem;
     }
 }
+
+/* 触屏设备：菜单按钮默认隐藏，上滑展开后才显示关闭按钮 */
+@media (hover: none), (pointer: coarse) {
+    .menu {
+        display: none;
+    }
+
+    .menu.menu-show {
+        display: flex;
+    }
+}
+
+/* 网站列表上滑展开动画 */
+@keyframes menu-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 719px) {
+    .menus .col.right {
+        animation: menu-slide-up 0.35s ease both;
+    }
+}
