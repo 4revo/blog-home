@@ -123,3 +123,19 @@ $(document).ready(function () {
         setBgImg(bg_img);
     });
 });
+
+// 昼夜背景切换：白天（06:00-18:00）用白底，夜间用黑底
+function applyDayNightBg() {
+    let hour = new Date().getHours();
+    let isDay = hour >= 6 && hour < 18;
+    let src = isDay ? './img/bg-day.jpg' : './img/bg-night.jpg';
+    document.body.classList.toggle('day-mode', isDay);
+    if ($('#bg').attr('src') !== src) {
+        $('#bg').attr('src', src);
+    }
+}
+$(document).ready(function () {
+    applyDayNightBg();
+});
+$(window).on('load', applyDayNightBg);
+setInterval(applyDayNightBg, 60000);

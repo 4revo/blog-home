@@ -103,8 +103,8 @@ a:hover {
 }
 
 #bg {
-    transform: scale(1.10);
-    filter: blur(10px);
+    transform: none;
+    filter: none;
     position: fixed;
     left: 0;
     top: 0;
@@ -1037,4 +1037,18 @@ footer {
 ::-webkit-scrollbar-thumb {
     border-radius: 10px;
     background-color: #eeeeee;
+}
+
+/* 白天（白色背景）下主区域改用深色文字，保证可读性 */
+body.day-mode .main-left,
+body.day-mode .main-left *,
+body.day-mode .main-right,
+body.day-mode .main-right * {
+    color: #1a1a1a !important;
+}
+
+body.day-mode .main-left a:hover,
+body.day-mode .main-right a:hover,
+body.day-mode .link-card:hover span.link-name {
+    color: #000 !important;
 }
