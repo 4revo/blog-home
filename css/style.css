@@ -1102,10 +1102,17 @@ a.link-disabled .link-card {
     transform: none !important;
 }
 
-/* 中文主标题：改用无衬线中文字形 + 紫电渐变，替代不适合中文的手写体 */
+/* 中文主标题：改用无衬线中文字形，替代不适合中文的手写体 */
+/* 头像与标题的锁排：头像与中文标题视觉中心对齐，英文副标脱离文档流挂在下方，
+   避免副标把整块文字压低导致「看着没对齐」 */
 .img-title.cn {
-    margin-left: 0;
-    transform: translateY(-2%);
+    position: relative;
+    width: auto;
+    margin-left: 22px;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* 纯排版：粗黑体 + 大字距 + 紧凑行高，不用渐变和光效 */
@@ -1119,11 +1126,12 @@ a.link-disabled .link-card {
     text-indent: .02em;
 }
 
-/* 英文副标：小字号 + 大字距，与中文形成层级对比 */
+/* 英文副标：小字号 + 大字距，挂在标题下方，不占布局高度 */
 .img-title.cn .img-sub {
-    display: block;
-    margin-top: .55rem;
-    margin-bottom: .3rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: .5rem;
     font-family: 'MiSans', 'HarmonyOS_Regular', sans-serif;
     font-size: .68rem;
     font-weight: 500;
@@ -1131,9 +1139,14 @@ a.link-disabled .link-card {
     letter-spacing: .42em;
     text-transform: uppercase;
     opacity: .55;
+    white-space: nowrap;
 }
 
 @media (max-width: 720px) {
+    .img-title.cn {
+        margin-left: 16px;
+    }
+
     .img-title.cn .img-title-big {
         font-size: 2.1rem;
         letter-spacing: .14em;
@@ -1143,7 +1156,7 @@ a.link-disabled .link-card {
     .img-title.cn .img-sub {
         font-size: .5rem;
         letter-spacing: .22em;
-        margin-top: .4rem;
+        margin-top: .3rem;
     }
 }
 
