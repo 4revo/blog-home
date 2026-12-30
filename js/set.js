@@ -41,6 +41,10 @@ $(function () {
             $('#link-url-3').attr('href', data.link_3[0]);
             $('#link-icon-3').attr('class', data.link_3[1]);
             $('#link-name-3').html(data.link_3[2]);
+            /* 地址为空时视为不可点击 */
+            if (!data.link_3[0]) {
+                $('#link-url-3').removeAttr('href').addClass('link-disabled');
+            }
             $('#link-url-4').attr('href', data.link_4[0]);
             $('#link-icon-4').attr('class', data.link_4[1]);
             $('#link-name-4').html(data.link_4[2]);

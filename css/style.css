@@ -1092,3 +1092,13 @@ body.day-mode .logo-text,
 body.day-mode .link-card:hover span.link-name {
     color: #000 !important;
 }
+
+/* 未开放的快捷链接：不可点击 */
+a.link-disabled {
+    cursor: default;
+}
+
+a.link-disabled .link-card {
+    transform: none !important;
+}
+
