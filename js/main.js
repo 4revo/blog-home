@@ -35,6 +35,7 @@ function setPosition(x, y) {
 }
 
 body.addEventListener('mousemove', (e) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     window.requestAnimationFrame(function () {
         setPosition(e.clientX, e.clientY);
     });

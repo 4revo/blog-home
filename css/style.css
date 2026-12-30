@@ -100,6 +100,15 @@ a:hover {
     z-index: 9999999;
 }
 
+/* 触屏设备不显示跟随鼠标的光点 */
+@media (hover: none), (pointer: coarse) {
+
+    #g-pointer-1,
+    #g-pointer-2 {
+        display: none !important;
+    }
+}
+
 /*背景*/
 .bg-all {
     z-index: -1;
