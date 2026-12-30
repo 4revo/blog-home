@@ -35,7 +35,6 @@ $(function () {
             }
             /* 社交链接 */
             $('#github').attr('href', "https://github.com/" + data.github);
-            $('#qq').attr('href', "https://wpa.qq.com/msgrd?v=3&uin=" + data.qq + "&site=qq&menu=yes");
             $('#email').removeAttr('href').on('click', function (e) {
                 e.preventDefault();
                 copyText(data.email);
