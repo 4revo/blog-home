@@ -390,3 +390,40 @@
 .mobile .col.times {
     display: block;
 }
+/* 手机端背景适配：logo 完整显示并置于顶部，避免与内容重叠 */
+@media (max-width: 576px) {
+    #bg {
+        object-fit: contain;
+        object-position: center top;
+    }
+
+    /* 背景留白与图片底色保持一致，避免出现色块 */
+    body {
+        background-color: #000;
+    }
+
+    body.day-mode {
+        background-color: #fff;
+    }
+}
+
+/* 手机端标题字号（原 span.img-title 选择器与实际元素不匹配） */
+@media (max-width: 720px) {
+    .img-title-big {
+        font-size: 3rem;
+    }
+
+    span.img-text {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .img-title-big {
+        font-size: 2.4rem;
+    }
+
+    span.img-text {
+        font-size: 1.05rem;
+    }
+}
