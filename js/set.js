@@ -36,7 +36,10 @@ $(function () {
             /* 社交链接 */
             $('#github').attr('href', "https://github.com/" + data.github);
             $('#qq').attr('href', "https://wpa.qq.com/msgrd?v=3&uin=" + data.qq + "&site=qq&menu=yes");
-            $('#email').attr('href', "mailto:" + data.email);
+            $('#email').removeAttr('href').on('click', function (e) {
+                e.preventDefault();
+                copyText(data.email);
+            });
             $('#bilibili').attr('href', "https://space.bilibili.com/" + data.bilibili);
             $('#telegram').attr('href', "https://t.me/" + data.telegram);
             /* 快捷链接 */
@@ -58,6 +61,43 @@ $(function () {
         }
     )
 });
+
+// 复制文本到剪贴板：优先 Clipboard API，非安全上下文回退到 execCommand
+function copyText(text) {
+    function success() {
+        iziToast.show({
+            icon: "fa-solid fa-envelope",
+            timeout: 2200,
+            message: '邮箱已复制：' + text,
+        });
+    }
+
+    function fail() {
+        iziToast.show({
+            icon: "fa-solid fa-triangle-exclamation",
+            timeout: 2600,
+            message: '复制失败，请手动复制：' + text,
+        });
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(success).catch(fail);
+        return;
+    }
+
+    let textarea = $('<textarea>').val(text).css({
+        position: 'fixed',
+        top: '-9999px',
+        opacity: 0
+    }).appendTo('body');
+    textarea[0].select();
+    try {
+        document.execCommand('copy') ? success() : fail();
+    } catch (err) {
+        fail();
+    }
+    textarea.remove();
+}
 
 // 背景图片 Cookies 
 function setBgImg(bg_img) {
