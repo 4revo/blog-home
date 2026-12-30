@@ -1,0 +1,9 @@
+{
+  "name": "zidian-local-warfare-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal homepage with self-hosted visit counter",
+  "engines": {
+    "node": ">=20"
+  }
+}

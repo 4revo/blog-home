@@ -23,8 +23,8 @@
     <link rel="stylesheet" href="https://s1.hdslb.com/bfs/static/jinkela/long/font/regular.css"/>
     <!-- 引入样式 -->
     <link rel="stylesheet" type="text/css" href="./libs/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="./css/style.css?v=2026123101">
-    <link rel="stylesheet" type="text/css" href="./css/mobile.css?v=2026123101">
+    <link rel="stylesheet" type="text/css" href="./css/style.css?v=2026123102">
+    <link rel="stylesheet" type="text/css" href="./css/mobile.css?v=2026123102">
     <link rel="stylesheet" type="text/css" href="./css/loading.css">
     <link rel="stylesheet" type="text/css" href="./css/animation.css">
     <link rel="icon" href="https://aurora-cdn.wuhobin.top/blog/favicon.png">
@@ -220,6 +220,32 @@
                                     </a>
                                 </div>
                             </div>
+                        </div>
+                        <!--访问热力图-->
+                        <div class="line">
+                            <i class="fa-solid fa-chart-column"></i>
+                            <span class="line-text">访问热力图</span>
+                        </div>
+                        <div class="heatmap">
+                            <div class="heatmap-head">
+                                <span class="heatmap-summary" id="heatmap-summary">今日 -- · 累计 --</span>
+                                <span class="heatmap-legend">少
+                                    <i class="hm-cell" data-level="1"></i>
+                                    <i class="hm-cell" data-level="2"></i>
+                                    <i class="hm-cell" data-level="3"></i>
+                                    <i class="hm-cell" data-level="4"></i>多
+                                </span>
+                            </div>
+                            <div class="heatmap-scroll">
+                                <div class="heatmap-months" id="heatmap-months"></div>
+                                <div class="heatmap-body">
+                                    <div class="heatmap-weekdays">
+                                        <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
+                                    </div>
+                                    <div class="heatmap-grid" id="heatmap-grid"></div>
+                                </div>
+                            </div>
+                            <div class="heatmap-foot">最近 26 周 · 按天统计本站访问</div>
                         </div>
                     </div>
                 </div>
@@ -440,7 +466,8 @@
     }, 6000);
 </script>
 <script type="text/javascript" src="./js/main.js?v=2026123101"></script>
-<script type="text/javascript" src="./js/set.js?v=2026123101"></script>
+<script type="text/javascript" src="./js/set.js?v=2026123102"></script>
+<script type="text/javascript" src="./js/heatmap.js?v=2026123103"></script>
 <script type="text/javascript" src="./js/time.js"></script>
 <script type="text/javascript" src="./js/js.cookie.js"></script>
 <script type="text/javascript" src="./libs/bootstrap.bundle.min.js"></script>
